@@ -1,7 +1,8 @@
 package utils
 
 import (
-	"math/rand"
+	"crypto/rand"
+	"math/big"
 	"os"
 	"path/filepath"
 	"strings"
@@ -31,7 +32,12 @@ func GifFind() (GifName string) {
 		log.Fatal(err)
 	}
 
-	GifName = files[rand.Intn(len(files))]
+	n, err := rand.Int(rand.Reader, big.NewInt(int64(len(files))))
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	GifName = files[n.Int64()]
 	return GifName
 }
 

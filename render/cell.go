@@ -43,7 +43,10 @@ func ToCells(img *image.RGBA, cols, rows int) []Cell {
 				i += 4
 			}
 		}
-		return [3]uint8{uint8(r / n), uint8(g / n), uint8(b / n)}
+		if n == 0 {
+			return [3]uint8{0, 0, 0}
+		}
+		return [3]uint8{uint8(r / n), uint8(g / n), uint8(b / n)} // #nosec G115 -- r, g, b are sums of n uint8 values (0..255*n), so averages are <= 255 and cannot overflow uint8
 	}
 
 	Cells := make([]Cell, cols*rows)
