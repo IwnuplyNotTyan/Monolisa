@@ -5,7 +5,7 @@ go 1.26.8
 require (
 	charm.land/ssh v0.4.3
 	charm.land/wish/v2 v2.0.6
-	github.com/charmbracelet/log v1.0.0
+	github.com/charmbracelet/log v1.0.1
 	golang.org/x/term v0.48.0
 )
 
