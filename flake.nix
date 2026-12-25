@@ -47,7 +47,6 @@
           pkgs = pkgsFor system;
         in
         {
-          default = mkCartridge pkgs;
         });
       devShells = forAllSystems (system:
         let
